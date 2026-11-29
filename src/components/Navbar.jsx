@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import logo from "../assets/logo.png"; // عدّلي المسار حسب مكان logo.png داخل src
+import bee from "../assets/iconbee .png"; // عدّلي المسار حسب مكان logo.png داخل src
 
 export default function Navbar({ activePage, onNavigate, onOpenLogin }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,16 +36,16 @@ export default function Navbar({ activePage, onNavigate, onOpenLogin }) {
           className="flex items-center gap-2.5 text-left cursor-pointer border-0 bg-transparent p-0 focus:outline-none"
         >
           <img
-            src={logo}
+            src={bee}
             alt="شعار Bee Academy"
-            className="h-12 md:h-14 w-auto object-contain border-0 shrink-0 scale-200 origin-left transition-transform"
+            className="h-12 md:h-14 w-auto object-contain border-0 shrink-0 scale-180 origin-left transition-transform"
           />
         </button>
 
         {/* روابط التنقل - سطح المكتب */}
         <nav
           dir="rtl"
-          className="hidden md:flex items-center gap-6 text-sm font-semibold text-white"
+          className="hidden md:flex items-center gap-6 text-sm font-semibold text-black/90"
         >
           {navLinks.map((link) => {
             const isActive = activePage === link.id && !link.isFooterScroll;
@@ -56,7 +56,7 @@ export default function Navbar({ activePage, onNavigate, onOpenLogin }) {
                 onClick={() => handleLinkClick(link)}
                 className={`cursor-pointer transition px-3 py-1 rounded-full ${
                   isActive
-                    ? "bg-[#F5BD35] text-white"
+                    ? "bg-[#F5BD35] text-black"
                     : "hover:text-[#F5BD35]"
                 }`}
               >
@@ -71,7 +71,7 @@ export default function Navbar({ activePage, onNavigate, onOpenLogin }) {
           <button
             type="button"
             onClick={onOpenLogin}
-            className="bg-[#F5BD35] hover:bg-[#df6926] text-white text-xs md:text-sm font-bold px-5 py-2 rounded-full transition cursor-pointer shadow"
+            className="bg-[#F5BD35] hover:bg-[#df6926] text-black text-xs md:text-sm font-bold px-5 py-2 rounded-full transition cursor-pointer shadow"
           >
             تسجيل الدخول
           </button>

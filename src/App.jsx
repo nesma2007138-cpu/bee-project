@@ -115,7 +115,7 @@ export default function App() {
             path="/about"
             element={
               <RevealOnScroll y={18}>
-                <AboutUs onOpenPlacementQuiz={() => setQuizOpen(true)} />
+                <AboutUs />
               </RevealOnScroll>
             }
           />

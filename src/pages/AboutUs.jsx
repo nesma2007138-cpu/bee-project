@@ -138,7 +138,7 @@ function SectionHead({ tag, title, tint, color, lightTitle = false }) {
 
 function FaqItem({ q, a, open, onToggle }) {
   return (
-    <div className="rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+    <div className="rounded-2xl bg-white shadow-sm ring-1 ring-black/10">
       <button
         type="button"
         onClick={onToggle}
@@ -167,13 +167,55 @@ function FaqItem({ q, a, open, onToggle }) {
   );
 }
 
-export default function AboutUs({ onOpenPlacementQuiz }) {
+function PhoneFrame({ videoSrc }) {
+  return (
+    <div
+      data-hero-media
+      className="relative mx-auto flex w-full max-w-[330px] sm:max-w-[360px] items-center justify-center py-6"
+    >
+      {/* شكل الفون الواقعي بحواف بيضاء */}
+      <div
+        className="relative z-10 w-[250px] sm:w-[272px] rounded-[2.85rem] p-[11px] shadow-[0_25px_60px_rgba(15,23,42,0.55)] ring-2 ring-white"
+        style={{
+          background:
+            "linear-gradient(145deg, #ffffff 0%, #f8fafc 55%, #e2e8f0 100%)",
+        }}
+      >
+        {/* أزرار الصوت والتشغيل الجانبية */}
+        <div className="absolute -left-[3px] top-24 h-7 w-[3px] rounded-l-md bg-[#F5BD35]" />
+        <div className="absolute -left-[3px] top-34 h-11 w-[3px] rounded-l-md bg-[#F5BD35]" />
+        <div className="absolute -left-[3px] top-48 h-11 w-[3px] rounded-l-md bg-[#F5BD35]" />
+        <div className="absolute -right-[3px] top-36 h-14 w-[3px] rounded-r-md bg-[#F5BD35]" />
+
+        {/* الإطار الداخلي الأسود وشاشة الفيديو بدون أي نصوص سفلية */}
+        <div className="relative overflow-hidden rounded-[2.35rem] bg-[#0f172a] p-2">
+          <div className="pointer-events-none absolute top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black px-3.5 py-1.5 shadow-inner">
+            <span className="h-2 w-2 rounded-full bg-[#1e293b] ring-1 ring-sky-400/40" />
+            <span className="h-1.5 w-8 rounded-full bg-[#1e293b]" />
+          </div>
+
+          <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[1.9rem] bg-[#131b2e]">
+            <video
+              src={videoSrc}
+              controls
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AboutUs() {
   const [openFaq, setOpenFaq] = useState(0);
   const pageRef = useRef(null);
 
   useGSAP(
     () => {
-      // Animation HeroSeaction
+      // Animation HeroSection
       gsap.from("[data-hero-text]", {
         y: 30,
         opacity: 0,
@@ -189,7 +231,7 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
         ease: ANIM.ease,
       });
 
-      //  title Animation
+      // title Animation
       gsap.utils.toArray('[data-reveal="head"]').forEach((el) => {
         gsap.fromTo(
           el,
@@ -207,7 +249,8 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
           },
         );
       });
-      // Title
+
+      // Stats
       gsap.fromTo(
         "[data-stat]",
         { y: 28, opacity: 0 },
@@ -258,7 +301,7 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
         },
       );
 
-      //  Goals
+      // Vision & Goals
       gsap.fromTo(
         "[data-vision-card]",
         { y: 32, opacity: 0 },
@@ -381,40 +424,43 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
     <div ref={pageRef}>
       <main
         dir="rtl"
-        className="relative overflow-x-clip bg-gradient-to-bl from-[#F5BD35] via-[#f7c548] to-[#eab024] font-['Alexandria',sans-serif] text-[#596683]"
+        className="relative overflow-x-clip bg-white font-['Alexandria',sans-serif] text-[#596683]"
       >
-        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-white/25 blur-3xl" />
-        <div className="pointer-events-none absolute top-1/3 -left-24 h-96 w-96 rounded-full bg-[#1E293B]/10 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-24 -right-20 h-80 w-80 rounded-full bg-white/20 blur-3xl" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
+        {/* Hero بنفس خلفية الرئيسية */}
+        <section
+          className="relative z-10 px-5 pb-24 pt-24 text-white md:pb-28 md:pt-28"
           style={{
-            backgroundImage:
-              "radial-gradient(#1E293B 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
+            background:
+              "radial-gradient(circle at 80% 15%, rgba(245, 189, 53, 0.16), transparent 42%), radial-gradient(circle at 18% 75%, rgba(67, 137, 216, 0.18), transparent 48%), linear-gradient(135deg, #434f68 0%, #596683 55%, #3d485f 100%)",
           }}
-        />
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-15"
+            style={{
+              backgroundImage:
+                "radial-gradient(#ffffff 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
+          />
 
-        {/* Hero */}
-        <section className="relative z-10 px-5 pb-24 pt-24 md:pb-28 md:pt-28">
-          <div className="relative mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-10">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
             <div>
               <span
                 data-hero-text
-                className="inline-block rounded-full bg-[#FFF5D9] px-4 py-1 text-xs font-bold text-[#b98507]"
+                className="inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-bold text-[#F5BD35] ring-1 ring-white/20"
               >
                 Bee Academy
               </span>
               <h1
                 data-hero-text
-                className="mt-4 text-3xl font-extrabold leading-tight md:text-5xl"
+                className="mt-4 text-3xl font-extrabold leading-tight text-white md:text-5xl"
               >
                 نحوّل الطفل من مستخدم للتكنولوجيا إلى{" "}
-                <span className="text-white">صانع</span> لها
+                <span className="text-[#F5BD35]">صانع</span> لها
               </h1>
               <p
                 data-hero-text
-                className="mt-4 max-w-xl text-sm leading-8 text-[#596683] md:text-base md:leading-8"
+                className="mt-4 max-w-xl text-sm leading-8 text-white/90 md:text-base md:leading-8"
               >
                 أكاديمية لتعليم البرمجة والروبوتات والإلكترونيات والذكاء
                 الاصطناعي للأطفال والناشئين. نؤمن بالتعلم بالتجربة، فكل طفل
@@ -423,47 +469,21 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
               <div data-hero-text className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={Whatsapp}
-                  className="rounded-full bg-[#596683] px-6 py-2.5 text-sm font-bold text-[#F5BD35] shadow-lg shadow-[#F47B35]/30 transition hover:-translate-y-0.5 hover:bg-[#F1EBFA]"
+                  className="rounded-full bg-[#F5BD35] px-6 py-2.5 text-sm font-bold text-[#2b3447] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#FFF5D9]"
                 >
                   تواصل معنا على واتساب
                 </a>
                 <a
                   href="#faq"
-                  className="rounded-full bg-[#596683] px-6 py-2.5 text-sm font-bold text-[#F5BD35] ring-1 ring-[#596683]/20 transition hover:bg-[#F1EBFA]"
+                  className="rounded-full bg-white/15 px-6 py-2.5 text-sm font-bold text-white ring-1 ring-white/30 transition hover:bg-white/25"
                 >
                   الأسئلة الشائعة
                 </a>
               </div>
             </div>
 
-            {/* بطاقة فيديو طولية مكان الصورتين */}
-            <div
-              data-hero-media
-              className="relative mx-auto w-full max-w-[270px] sm:max-w-[300px]"
-            >
-              <div className="overflow-hidden rounded-[2rem] bg-[#1E293B] p-2 shadow-2xl ring-4 ring-white">
-                <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-[#1E293B]">
-                  <video
-                    src={thevideo}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-2 px-3 pt-2.5 pb-1 text-white">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#F5BD35]" />
-                    <span className="text-xs font-bold">
-                      جولة داخل Bee Academy
-                    </span>
-                  </div>
-                  <span className="rounded-full bg-[#F5BD35]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#F5BD35]">
-                    تعلم بالتجربة
-                  </span>
-                </div>
-              </div>
-            </div>
+            {/* الفون الواقعي بحواف بيضاء */}
+            <PhoneFrame videoSrc={thevideo} />
           </div>
 
           {/* Number */}
@@ -491,7 +511,7 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
         {/* story */}
         <section
           data-story-section
-          className="relative z-10 bg-white px-5 pb-28 pt-20"
+          className="relative z-10 bg-white px-5 pb-20 pt-20"
         >
           <div className="mx-auto max-w-6xl">
             <SectionHead title="بدأت بفكرة وثقة أولياء أمور" />
@@ -522,12 +542,10 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
               />
             </div>
           </div>
-
-          <WaveDivider fill="#f7c548" flip />
         </section>
 
         {/* Vision & Mission */}
-        <section className="relative z-10 px-5 pb-28 pt-20">
+        <section className="relative z-10 bg-white px-5 pb-20 pt-10">
           <div
             data-vision-grid
             className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2"
@@ -553,14 +571,12 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
               </p>
             </div>
           </div>
-
-          <WaveDivider fill="#FFFFFF" />
         </section>
 
         {/* goals */}
-        <section className="relative z-10 bg-white px-4 pb-28 pt-24 md:px-8">
+        <section className="relative z-10 bg-white px-4 pb-20 pt-12 md:px-8">
           <div className="mx-auto max-w-7xl">
-            <SectionHead tag="أهدافنا" title="ماذا نريد أن نحققه مع كل طفل؟" />
+            <SectionHead title="ماذا نريد أن نحققه مع كل طفل؟" />
 
             <div
               data-goals-grid
@@ -570,7 +586,7 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
                 <div
                   data-goal-card
                   key={goal.title}
-                  className="group rounded-3xl border border-[#F5BD35] bg-[#FBFFFE] p-8 transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
+                  className="group rounded-3xl border border-[#F5BD35] bg-white p-8 transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
                 >
                   <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#E4F6F3] text-2xl transition-transform duration-200 group-hover:scale-110">
                     {goal.icon}
@@ -585,12 +601,10 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
               ))}
             </div>
           </div>
-
-          <WaveDivider fill="#f7c548" flip />
         </section>
 
         {/* ───── القيم ───── */}
-        <section className="relative z-10 px-5 pb-28 pt-20">
+        <section className="relative z-10 bg-white px-5 pb-20 pt-12">
           <div className="mx-auto max-w-6xl">
             <SectionHead title="ما نؤمن به" />
             <div
@@ -614,14 +628,12 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
               ))}
             </div>
           </div>
-
-          <WaveDivider fill="#596683" />
         </section>
 
         {/* ───── فريق التدريب ───── */}
-        <section className="relative z-10 bg-[#596683] px-5 pb-28 pt-20 text-white">
+        <section className="relative z-10 bg-white px-5 pb-20 pt-12">
           <div className="mx-auto max-w-6xl">
-            <SectionHead title="المدربون" lightTitle />
+            <SectionHead title="المدربون" />
             <div
               data-team-grid
               className="grid grid-cols-2 gap-5 md:grid-cols-4"
@@ -630,29 +642,23 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
                 <div
                   key={m.name}
                   data-team-card
-                  className="rounded-3xl bg-[#FBFAFF] p-6 text-center ring-1 ring-black/5 border-3 border-[#F5BD35] transition-transform duration-200 hover:-translate-y-1"
+                  className="flex flex-col justify-center rounded-3xl bg-white p-6 text-center ring-1 ring-black/10 border-3 border-[#F5BD35] transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div
-                    className="mx-auto grid h-20 w-20 place-items-center rounded-full text-3xl font-extrabold text-white"
-                    style={{ background: m.c }}
-                  />
-                  <h3 className="mt-4 font-bold text-[#596683]">{m.name}</h3>
-                  <p className="mt-1 text-sm text-[#596683]">{m.role}</p>
+                  <h3 className="font-bold text-[#596683]">{m.name}</h3>
+                  <p className="mt-2 text-sm text-[#596683]">{m.role}</p>
                 </div>
               ))}
             </div>
           </div>
-
-          <WaveDivider fill="#FFFFFF" flip />
         </section>
 
         {/* Question */}
         <section
           id="faq"
-          className="relative z-10 bg-white px-5 pb-28 pt-20"
+          className="relative z-10 bg-white px-5 pb-20 pt-12"
         >
           <div className="mx-auto max-w-3xl">
-            <SectionHead tag="FAQ" title="الأسئلة الأكثر شيوعاً" />
+            <SectionHead title="الأسئلة الأكثر شيوعاً" />
             <div className="space-y-3">
               {faqs.map((f, i) => (
                 <div key={f.q} data-faq-item>
@@ -665,12 +671,10 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
               ))}
             </div>
           </div>
-
-          <WaveDivider fill="#f7c548" />
         </section>
 
         {/* CTA */}
-        <section className="relative z-10 px-5 py-20">
+        <section className="relative z-10 bg-white px-5 py-16">
           <div
             data-cta
             className="mx-auto max-w-5xl rounded-[2.5rem] bg-gradient-to-br from-[#596683] to-[#596683] p-10 text-center text-white md:p-14"
@@ -679,15 +683,17 @@ export default function AboutUs({ onOpenPlacementQuiz }) {
               جاهز لأول خطوة؟
             </h2>
             <p className="mx-auto mt-4 max-w-xl leading-9 text-white/85">
-              ابدأ باختبار تحديد مستوى بسيط، ونحدد لطفلك المسار المناسب له.
+              تواصل معنا الآن وابدأ رحلة طفلك في البرمجة والروبوتات والذكاء
+              الاصطناعي.
             </p>
-            <button
-              type="button"
-              onClick={onOpenPlacementQuiz}
-              className="mt-8 inline-block cursor-pointer rounded-full bg-[#F5BD35] px-8 py-3.5 font-bold text-[#596683] shadow-lg transition hover:-translate-y-0.5"
-            >
-              ابدأ اختبار تحديد المستوى
-            </button>
+            <div className="mt-8">
+              <a
+                href={Whatsapp}
+                className="inline-block rounded-full bg-[#F5BD35] px-8 py-3.5 font-bold text-[#596683] shadow-lg transition hover:-translate-y-0.5"
+              >
+                تواصل معنا على واتساب
+              </a>
+            </div>
           </div>
         </section>
       </main>

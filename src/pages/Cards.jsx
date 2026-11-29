@@ -15,63 +15,54 @@ const competitionCards = [
     id: 1,
     image: comp1,
     title: "Competition Celebration",
-    tag: "Group Photo",
     accent: "#0b466b",
   },
   {
     id: 2,
     image: comp2,
     title: "Galactic Team Members",
-    tag: "Certificates & Awards",
     accent: "#5a3caa",
   },
   {
     id: 3,
     image: comp3,
     title: "Space Apps Bootcamp",
-    tag: "Youth Teams",
     accent: "#0284c7",
   },
   {
     id: 4,
     image: comp4,
     title: "Space Apps Challenge",
-    tag: "Team Showcase",
     accent: "#7c3aed",
   },
   {
     id: 5,
     image: comp5,
     title: "Bootcamp Highlights",
-    tag: "Team Moments",
     accent: "#0d9488",
   },
   {
     id: 6,
     image: comp6,
     title: "Evening Gathering",
-    tag: "Community",
     accent: "#2563eb",
   },
   {
     id: 7,
     image: comp7,
     title: "Codeavour 7.0 Egypt",
-    tag: "Participants",
     accent: "#9333ea",
   },
   {
     id: 8,
     image: comp8,
     title: "Robotics Projects",
-    tag: "Codeavour 7.0",
     accent: "#d97706",
   },
   {
     id: 9,
     image: comp9,
     title: "Trophies & Mentors",
-    tag: "Championship",
     accent: "#059669",
   },
 ];
@@ -124,12 +115,9 @@ export default function Cards() {
   return (
     <section
       dir="rtl"
-      className="w-full bg-gradient-to-b from-slate-50 to-indigo-50/70 px-4 py-16 sm:px-6"
+      className="w-full bg-white px-4 py-16 sm:px-6"
     >
       <RevealOnScroll y={18} className="mx-auto mb-10 max-w-6xl text-center">
-        <span className="mb-2.5 inline-block rounded-full bg-[#0b466b]/10 px-3.5 py-1 text-xs font-bold text-[#0b466b]">
-          معرض البطولات
-        </span>
         <h2 className="mb-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">
           لحظات المسابقات والبطولات
         </h2>
@@ -159,12 +147,6 @@ export default function Cards() {
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
-                <span
-                  style={{ backgroundColor: "var(--card-accent)" }}
-                  className="absolute top-3 right-3 rounded-full px-3 py-1 text-xs font-bold text-white shadow"
-                >
-                  {card.tag}
-                </span>
               </div>
 
               <div className="flex items-center justify-between gap-3 bg-white p-4">

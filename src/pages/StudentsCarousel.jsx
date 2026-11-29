@@ -12,20 +12,6 @@ const photos = Object.entries(modules)
   )
   .map(([, src]) => src);
 
-const students = [
-  { name: "Bee الطالبة", role: "student-1.jpg" },
-  { name: " Bee Academy الطالب", role: "student-2.jpg" },
-  { name: "فريق Bee Academy", role: "student-3.jpg" },
-  { name: "فريق Bee Academy", role: "student-4.jpg" },
-  { name: "فريق Bee Academy", role: "student-5.jpg" },
-  { name: "  فريقBee Academy", role: "student-6.jpg" },
-  { name: "فريق Bee Academy", role: "student-7.jpg" },
-  { name: "  فريقBee Academy", role: "student-8.jpg" },
-  { name: "  فريقBee Academy", role: "student-9.jpg" },
-  { name: "فريق Bee Academy", role: "student-10.jpg" },
-  { name: "فريق Bee Academy", role: "student-11.jpg" },
-];
-
 export default function StudentsCarousel() {
   const total = photos.length;
   const [current, setCurrent] = useState(0);
@@ -35,7 +21,6 @@ export default function StudentsCarousel() {
 
   const go = (i) => setCurrent(((i % total) + total) % total);
 
-  // موضع كل كارت (نفس منطق الكود الأصلي)
   const getPosition = (i) => {
     const offset = (i - current + total) % total;
     if (offset === 0) return "pos-center";
@@ -68,12 +53,12 @@ export default function StudentsCarousel() {
   }, [paused, total]);
 
   if (!total) return null;
-  const info = students[shown] ?? { name: "", role: "" };
 
   return (
     <section
       className="sc-section"
       dir="rtl"
+      style={{ backgroundColor: "#FFFFFF", background: "#FFFFFF" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchStart.current = e.changedTouches[0].screenX)}
@@ -82,13 +67,30 @@ export default function StudentsCarousel() {
         if (Math.abs(diff) > 50) go(current + (diff > 0 ? 1 : -1));
       }}
     >
-      <h2 className="sc-title">أبطالنا</h2>
+      <style>{`
+        .sc-section {
+          background-color: #FFFFFF !important;
+          background: #FFFFFF !important;
+        }
+        .sc-name::before,
+        .sc-name::after {
+          display: none !important;
+          content: none !important;
+          border: none !important;
+          background: none !important;
+        }
+      `}</style>
+
+      <h2 className="sc-title" style={{ color: "#596683" }}>
+        أبطالنا
+      </h2>
 
       <div className="sc-container" dir="ltr">
         <button
           className="sc-arrow left"
           aria-label="السابق"
           onClick={() => go(current - 1)}
+          style={{ backgroundColor: "#596683", color: "#FFFFFF" }}
         >
           ‹
         </button>
@@ -102,7 +104,7 @@ export default function StudentsCarousel() {
             >
               <img
                 src={src}
-                alt={`طالب من Bee Academy ${i + 1}`}
+                alt={`بطل من Bee Academy ${i + 1}`}
                 draggable={false}
               />
             </div>
@@ -113,14 +115,24 @@ export default function StudentsCarousel() {
           className="sc-arrow right"
           aria-label="التالي"
           onClick={() => go(current + 1)}
+          style={{ backgroundColor: "#596683", color: "#FFFFFF" }}
         >
           ›
         </button>
       </div>
 
       <div className="sc-info" style={{ opacity: shown === current ? 1 : 0 }}>
-        <h3 className="sc-name">{info.name}</h3>
-        <p className="sc-role">{info.role}</p>
+        <h3
+          className="sc-name"
+          style={{
+            color: "#596683",
+            borderBottom: "none",
+            boxShadow: "none",
+            textDecoration: "none",
+          }}
+        >
+          فريق Bee Academy
+        </h3>
       </div>
 
       <div className="sc-dots" dir="ltr">
@@ -129,6 +141,11 @@ export default function StudentsCarousel() {
             key={i}
             className={`sc-dot ${i === current ? "active" : ""}`}
             onClick={() => go(i)}
+            style={
+              i === current
+                ? { backgroundColor: "#596683", borderColor: "#596683" }
+                : undefined
+            }
           />
         ))}
       </div>
