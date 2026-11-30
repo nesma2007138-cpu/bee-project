@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { CATALOG_ITEMS } from "../data/CatalogeData";
 import BeeHero3D from "../components/BeeHero3D";
+import RevealOnScroll from "../components/RevealOnScroll";
 
 const FONT_STACK = "'Alexandria', 'Sora', sans-serif";
 
@@ -11,7 +12,7 @@ const FILTERS = [
   { key: "course", label: "الكورسات" },
 ];
 
-function WaveDivider({ fill = "#f8fafc", flip = false }) {
+function WaveDivider({ fill = "#ffffff", flip = false }) {
   return (
     <div
       className={`pointer-events-none absolute -bottom-px inset-x-0 z-20 leading-none ${
@@ -62,7 +63,7 @@ export default function CoursesPage({
   return (
     <div
       dir="rtl"
-      className="w-full overflow-x-clip font-['Alexandria',sans-serif] text-black"
+      className="w-full overflow-x-clip bg-white font-['Alexandria',sans-serif] text-black"
     >
       {/* هيرو صفحة الكورسات بعرض الشاشة كامل + موجة سفلية */}
       <div
@@ -84,161 +85,187 @@ export default function CoursesPage({
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
           {/* العمود الأيمن: العنوان والوصف */}
           <div className="lg:col-span-6 text-right space-y-4">
-            <h1
-              className="text-3xl md:text-5xl font-black leading-tight text-white"
-              style={{ fontFamily: FONT_STACK }}
-            >
-              كل مهارة تدور حول <span style={{ color: "#F5BD35" }}>إبداعك</span>
-            </h1>
+            <RevealOnScroll y={20} delay={0.05}>
+              <h1
+                className="text-3xl md:text-5xl font-black leading-tight text-white"
+                style={{ fontFamily: FONT_STACK }}
+              >
+                كل مهارة تدور حول{" "}
+                <span style={{ color: "#F5BD35" }}>إبداعك</span>
+              </h1>
+            </RevealOnScroll>
 
-            <p className="text-sm sm:text-base md:text-lg leading-8 text-white/90 max-w-xl font-medium">
-              اكتشف مسارات وكورسات وورش البرمجة والذكاء الاصطناعي والروبوتات
-              والمنزل الذكي المصممة للأطفال والناشئين بأسلوب عملي يعتمد على
-              التجربة وبناء مشروعات حقيقية خطوة بخطوة.
-            </p>
+            <RevealOnScroll y={20} delay={0.15}>
+              <p className="text-sm sm:text-base md:text-lg leading-8 text-white/90 max-w-xl font-medium">
+                اكتشف مسارات وكورسات وورش البرمجة والذكاء الاصطناعي والروبوتات
+                والمنزل الذكي المصممة للأطفال والناشئين بأسلوب عملي يعتمد على
+                التجربة وبناء مشروعات حقيقية خطوة بخطوة.
+              </p>
+            </RevealOnScroll>
           </div>
 
           {/* العمود الأيسر: مشهد النحلة ثلاثي الأبعاد بدون حواف */}
-          <div className="lg:col-span-6 flex items-center justify-center relative select-none">
+          <RevealOnScroll
+            y={24}
+            delay={0.2}
+            className="lg:col-span-6 flex items-center justify-center relative select-none"
+          >
             <BeeHero3D className="border-0 ring-0 shadow-none bg-transparent" />
-          </div>
+          </RevealOnScroll>
         </div>
 
-        <WaveDivider fill="#f8fafc" />
+        <WaveDivider fill="#ffffff" />
       </div>
 
       {/* باقي محتوى صفحة الكورسات */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-black">
+      <section
+        id="courses-catalog"
+        className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white text-black"
+      >
         {/* بوكس زر اختبر نفسك مع دسكريبشن معبر */}
-        <div
-          className="mb-5 rounded-3xl p-5 sm:p-6 shadow-md border-2 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-          style={{
-            backgroundColor: "#FFF5D9",
-            borderColor: "#F5BD35",
-          }}
-        >
-          <div className="space-y-1.5">
-            <h2 className="text-lg sm:text-xl font-black text-black">
-              مش متأكد تبدأ منين؟ اختبر نفسك في دقائق
-            </h2>
-            <p className="text-xs sm:text-sm font-semibold leading-relaxed text-black max-w-2xl">
-              اختبار تدريجي من السهل إلى الصعب يقيس تفكيرك المنطقي ومهاراتك
-              التقنية والبرمجية ويرشح لك المسار أو الكورس الأنسب لمستواك وعمرك.
-            </p>
-          </div>
+        <RevealOnScroll y={20} delay={0.05}>
+          <div
+            className="mb-5 rounded-3xl p-5 sm:p-6 shadow-md border-2 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+            style={{
+              backgroundColor: "#FFF5D9",
+              borderColor: "#F5BD35",
+            }}
+          >
+            <div className="space-y-1.5">
+              <h2 className="text-lg sm:text-xl font-black text-black">
+                مش متأكد تبدأ منين؟ اختبر نفسك في دقائق
+              </h2>
+              <p className="text-xs sm:text-sm font-semibold leading-relaxed text-black max-w-2xl">
+                اختبار تدريجي من السهل إلى الصعب يقيس تفكيرك المنطقي ومهاراتك
+                التقنية والبرمجية ويرشح لك المسار أو الكورس الأنسب لمستواك
+                وعمرك.
+              </p>
+            </div>
 
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => onOpenPlacementQuiz?.()}
-              className="w-full md:w-auto rounded-2xl px-7 py-3.5 text-sm sm:text-base font-extrabold text-black shadow-md transition hover:-translate-y-0.5 cursor-pointer"
-              style={{
-                backgroundColor: "#F5BD35",
-                border: "2px solid #596683",
-              }}
-            >
-              اختبر نفسك
-            </button>
-          </div>
-        </div>
-
-        {/* شريط الفلاتر: الكل - المسارات - الورش - الكورسات */}
-        <div className="mb-8 flex flex-wrap items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-sm border border-[#596683]/25 w-fit">
-          {FILTERS.map((f) => {
-            const isActive = activeFilter === f.key;
-            return (
+            <div className="shrink-0">
               <button
-                key={f.key}
                 type="button"
-                onClick={() => setActiveFilter(f.key)}
-                className="rounded-xl px-5 py-2 text-xs sm:text-sm font-extrabold text-black transition cursor-pointer"
+                onClick={() => onOpenPlacementQuiz?.()}
+                className="w-full md:w-auto rounded-2xl px-7 py-3.5 text-sm sm:text-base font-extrabold text-black shadow-md transition hover:-translate-y-0.5 cursor-pointer"
                 style={{
-                  backgroundColor: isActive ? "#F5BD35" : "transparent",
-                  border: isActive
-                    ? "2px solid #596683"
-                    : "2px solid transparent",
+                  backgroundColor: "#F5BD35",
+                  border: "2px solid #596683",
                 }}
               >
-                {f.label}
+                اختبر نفسك
               </button>
-            );
-          })}
-        </div>
+            </div>
+          </div>
+        </RevealOnScroll>
 
-        {/* شبكة الكروت — كل كارت بثيمه وصورته */}
+        {/* شريط الفلاتر: الكل - المسارات - الورش - الكورسات */}
+        <RevealOnScroll y={16} delay={0.1}>
+          <div
+            id="courses-catalog-list"
+            className="mb-8 flex flex-wrap items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-sm border border-[#596683]/25 w-fit"
+          >
+            {FILTERS.map((f) => {
+              const isActive = activeFilter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  onClick={() => setActiveFilter(f.key)}
+                  className="rounded-xl px-5 py-2 text-xs sm:text-sm font-extrabold text-black transition cursor-pointer"
+                  style={{
+                    backgroundColor: isActive ? "#F5BD35" : "transparent",
+                    border: isActive
+                      ? "2px solid #596683"
+                      : "2px solid transparent",
+                  }}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+        </RevealOnScroll>
+
+        {/* شبكة الكروت — تظهر بالتدريج وبسلاسة */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => {
+          {filteredItems.map((item, index) => {
             const theme = item.theme || {};
             const primary = theme.primary || "#F5BD35";
             const softBg = theme.softBg || "#FFF5D9";
             const border = theme.border || "#596683";
 
             return (
-              <article
-                key={item.id}
-                className="rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between border-2 text-black"
-                style={{ borderColor: border }}
+              <RevealOnScroll
+                key={`${activeFilter}-${item.id}`}
+                delay={Math.min(index * 0.07, 0.42)}
+                y={24}
+                className="h-full"
               >
-                <div>
-                  <div
-                    className="p-5 border-b flex items-center justify-between gap-3"
-                    style={{
-                      backgroundColor: softBg,
-                      borderColor: `${primary}55`,
-                    }}
-                  >
-                    <h2 className="text-lg sm:text-xl font-black leading-snug text-black flex-1">
-                      {item.title}
-                    </h2>
+                <article
+                  className="h-full rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between border-2 text-black"
+                  style={{ borderColor: border }}
+                >
+                  <div>
+                    <div
+                      className="p-5 border-b flex items-center justify-between gap-3"
+                      style={{
+                        backgroundColor: softBg,
+                        borderColor: `${primary}55`,
+                      }}
+                    >
+                      <h2 className="text-lg sm:text-xl font-black leading-snug text-black flex-1">
+                        {item.title}
+                      </h2>
 
-                    {theme.iconSrc && (
-                      <img
-                        src={theme.iconSrc}
-                        alt={theme.iconAlt || item.title}
-                        className="h-12 w-12 rounded-2xl object-cover border-2 bg-white shrink-0"
-                        style={{ borderColor: primary }}
-                      />
-                    )}
-                  </div>
-
-                  <div className="p-5 space-y-3">
-                    <p className="text-sm font-bold leading-relaxed text-black">
-                      {item.shortDesc}
-                    </p>
-                    <p className="text-xs sm:text-sm leading-relaxed text-black">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-5 pb-5 pt-2">
-                  <div
-                    className="rounded-2xl p-3.5 mb-4 border"
-                    style={{
-                      backgroundColor: softBg,
-                      borderColor: `${primary}66`,
-                    }}
-                  >
-                    <div className="text-base sm:text-lg font-black text-black">
-                      {item.priceText}
+                      {theme.iconSrc && (
+                        <img
+                          src={theme.iconSrc}
+                          alt={theme.iconAlt || item.title}
+                          className="h-12 w-12 rounded-2xl object-cover border-2 bg-white shrink-0"
+                          style={{ borderColor: primary }}
+                        />
+                      )}
                     </div>
-                    {item.subPriceText && (
-                      <div className="text-xs font-bold text-black mt-1">
-                        {item.subPriceText}
-                      </div>
-                    )}
+
+                    <div className="p-5 space-y-3">
+                      <p className="text-sm font-bold leading-relaxed text-black">
+                        {item.shortDesc}
+                      </p>
+                      <p className="text-xs sm:text-sm leading-relaxed text-black">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleSubscribeClick(item)}
-                    className="w-full rounded-xl py-2.5 px-4 text-xs sm:text-sm font-extrabold text-white transition hover:opacity-90 cursor-pointer border border-[#596683]/30"
-                    style={{ backgroundColor: primary }}
-                  >
-                    اشترك الآن
-                  </button>
-                </div>
-              </article>
+                  <div className="px-5 pb-5 pt-2">
+                    <div
+                      className="rounded-2xl p-3.5 mb-4 border"
+                      style={{
+                        backgroundColor: softBg,
+                        borderColor: `${primary}66`,
+                      }}
+                    >
+                      <div className="text-base sm:text-lg font-black text-black">
+                        {item.priceText}
+                      </div>
+                      {item.subPriceText && (
+                        <div className="text-xs font-bold text-black mt-1">
+                          {item.subPriceText}
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSubscribeClick(item)}
+                      className="w-full rounded-xl py-2.5 px-4 text-xs sm:text-sm font-extrabold text-white transition hover:opacity-90 cursor-pointer border border-[#596683]/30"
+                      style={{ backgroundColor: primary }}
+                    >
+                      اشترك الآن
+                    </button>
+                  </div>
+                </article>
+              </RevealOnScroll>
             );
           })}
         </div>

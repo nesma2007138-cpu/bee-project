@@ -6,7 +6,7 @@ const PAYMENT_NUMBER = "01031903279";
 export default function CheckoutModal({ selectedItem, onClose }) {
   const [formData, setFormData] = useState({
     studentName: "",
-    age: "10",
+    age: "",
     phone: "",
     mode: "أونلاين (Online)",
     method: "فودافون كاش (Vodafone Cash)",
@@ -25,7 +25,7 @@ export default function CheckoutModal({ selectedItem, onClose }) {
     setSubmitted(false);
     setFormData({
       studentName: "",
-      age: "10",
+      age: "",
       phone: "",
       mode: "أونلاين (Online)",
       method: "فودافون كاش (Vodafone Cash)",
@@ -76,21 +76,20 @@ export default function CheckoutModal({ selectedItem, onClose }) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  العمر (8 – 13) *
+                  العمر *
                 </label>
-                <select
+                <input
+                  type="number"
+                  min={4}
+                  max={60}
+                  required
                   value={formData.age}
                   onChange={(e) =>
                     setFormData({ ...formData, age: e.target.value })
                   }
+                  placeholder="أدخل عمر الطالب"
                   className="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm"
-                >
-                  {[8, 9, 10, 11, 12, 13].map((a) => (
-                    <option key={a} value={a}>
-                      {a} سنوات
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
 
               <div>

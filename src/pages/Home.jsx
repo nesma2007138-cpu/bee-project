@@ -17,13 +17,47 @@ const photos = [
   { src: student7, x: 0, y: 0, rot: 0, fx: 0, fy: 60, delay: 0.65 },
 ];
 
-export default function ImgesAnimation({ onOpenPlacementQuiz }) {
-  const scrollToCatalog = () => {
-    const el = document.getElementById("courses-catalog");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+export default function ImgesAnimation({
+  onOpenPlacementQuiz,
+  onNavigateCourses,
+  onBrowseCourses,
+}) {
+  const scrollToCoursesSection = () => {
+    const target =
+      document.getElementById("courses-catalog-list") ||
+      document.getElementById("courses-catalog");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleGoToCourses = () => {
+    const navigateFn =
+      typeof onNavigateCourses === "function"
+        ? onNavigateCourses
+        : typeof onBrowseCourses === "function"
+          ? onBrowseCourses
+          : null;
+
+    if (navigateFn) {
+      navigateFn();
+      setTimeout(scrollToCoursesSection, 150);
+      return;
+    }
+
+    const existingTarget =
+      document.getElementById("courses-catalog-list") ||
+      document.getElementById("courses-catalog");
+
+    if (existingTarget) {
+      scrollToCoursesSection();
+      return;
+    }
+
+    if (window.location.hash && window.location.hash.startsWith("#")) {
+      window.location.hash = "#/courses";
     } else {
-      window.scrollBy({ top: 550, behavior: "smooth" });
+      window.location.assign("/courses");
     }
   };
 
@@ -139,7 +173,7 @@ export default function ImgesAnimation({ onOpenPlacementQuiz }) {
 
             <button
               type="button"
-              onClick={scrollToCatalog}
+              onClick={handleGoToCourses}
               className="bg-white/95 hover:bg-white text-[#0f172a] font-extrabold text-sm px-6 py-3.5 rounded-full shadow-sm hover:shadow transition-all cursor-pointer"
             >
               تصفح المسارات ↓
